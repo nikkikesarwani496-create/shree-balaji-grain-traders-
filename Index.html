@@ -471,5 +471,70 @@ function sendOrder() {
 }
 </script>
 
+<!-- ADMIN PANEL -->
+
+<section id="admin">
+  <h2>🔐 Admin Panel</h2>
+  <h3>अनाज के भाव अपडेट करें</h3>
+
+  <input id="wheat" type="number" placeholder="गेहूं का भाव">
+  <input id="rice" type="number" placeholder="चावल का भाव">
+  <input id="maize" type="number" placeholder="मक्का का भाव">
+
+  <button onclick="updatePrices()">Update Prices</button>
+
+  <p id="result"></p>
+</section>
+
+<style>
+#admin {
+  background: #e8f5e9;
+  padding: 25px;
+  text-align: center;
+}
+
+#admin h2 {
+  color: darkgreen;
+}
+
+#admin input {
+  display: block;
+  width: 85%;
+  padding: 12px;
+  margin: 12px auto;
+  border: 1px solid #aaa;
+  border-radius: 7px;
+}
+
+#admin button {
+  background: green;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 7px;
+}
+</style>
+
+<script>
+function updatePrices() {
+  let wheat = document.getElementById("wheat").value;
+  let rice = document.getElementById("rice").value;
+  let maize = document.getElementById("maize").value;
+
+  if (!wheat || !rice || !maize) {
+    alert("कृपया सभी भाव भरें!");
+    return;
+  }
+
+  localStorage.setItem("wheat", wheat);
+  localStorage.setItem("rice", rice);
+  localStorage.setItem("maize", maize);
+
+  document.getElementById("result").innerHTML =
+    "भाव सफलतापूर्वक सेव हो गए!";
+}
+
+</script>
+  
 </body>
 </html>
